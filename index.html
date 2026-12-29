@@ -2,182 +2,111 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MERIKEN | SPIDER &amp; CLOVER HEAVYWEIGHT SWEATSHIRT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERIKEN — Vintage Archive Sweatshirt</title>
   <style>
     :root {
-      --bg-base: #121211;
-      --bg-card: #191817;
-      --bg-elevated: #22211f;
-      --ivory: #e6dfd3;
-      --ivory-muted: #9e978b;
-      --ivory-dim: #5e5950;
-      --border-line: rgba(230, 223, 211, 0.22);
-      --border-strong: rgba(230, 223, 211, 0.45);
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-display: 'Cinzel', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-main: #0e0e0e;
+      --bg-card: #161616;
+      --bg-elevated: #1f1f1f;
+      --ivory: #f2efe9;
+      --ivory-muted: #b8b2a6;
+      --ivory-dim: #6e6960;
+      --border-line: rgba(242, 239, 233, 0.14);
+      --accent: #c9a86a;
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+
+    html, body {
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: #0a0a09;
+      background: var(--bg-main);
       color: var(--ivory);
       font-family: var(--font-sans);
-      line-height: 1.5;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* スマホ画面幅のコンテナ（PCで見てもスマホサイズで中央表示） */
-    .mobile-shell {
-      width: 100%;
-      max-width: 430px;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
-        radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+    img {
+      max-width: 100%;
+      display: block;
+      filter: none;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-main);
       border-left: 1px solid var(--border-line);
       border-right: 1px solid var(--border-line);
-      position: relative;
-      padding-bottom: 48px;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
-    }
-
-    /* アンティーク外枠フレーム */
-    .antique-frame {
-      margin: 8px;
-      border: 1px solid var(--border-line);
-      position: relative;
     }
 
     /* ヘッダー */
-    .site-header {
-      display: grid;
-      grid-template-columns: 44px 1fr 44px;
-      align-items: center;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-line);
-      background: rgba(18, 18, 17, 0.94);
+    header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(6px);
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      color: var(--ivory);
+      z-index: 20;
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      height: 36px;
-      width: 36px;
-      position: relative;
-    }
-
-    .cart-badge {
-      position: absolute;
-      bottom: 3px;
-      right: 2px;
-      background: var(--ivory);
-      color: var(--bg-base);
-      font-size: 10px;
-      font-weight: 700;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* 中央ロゴ＋両脇のアンティーク装飾 */
-    .brand-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      overflow: hidden;
-    }
-
-    .ornament-wing {
-      flex: 1;
-      height: 18px;
-      max-width: 64px;
-      opacity: 0.72;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(14, 14, 14, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-line);
     }
 
     .logo-wrap {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      overflow: hidden;
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ivory);
     }
 
     .logo-wrap img {
-      width: 118%;
-      height: 118%;
-      object-fit: cover;
-      mix-blend-mode: lighten;
-      filter: contrast(1.08);
+      height: 28px;
+      width: auto;
+      object-fit: contain;
     }
 
-    /* メイン商品ギャラリー */
+    .brand-tag {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+    }
+
+    .header-note {
+      font-size: 11px;
+      color: var(--ivory-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* メインギャラリー */
     .gallery-section {
-      padding: 12px 12px 8px;
+      padding: 14px;
     }
 
-    .main-image-box {
+    .main-stage {
+      position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      background-color: #1c1b1a;
+      background: var(--bg-card);
       border: 1px solid var(--border-line);
       overflow: hidden;
-      position: relative;
-      cursor: zoom-in;
     }
 
-    .main-image-box img {
+    .main-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: opacity 0.25s ease;
+      cursor: zoom-in;
     }
 
-    .demo-tag {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: var(--ivory-muted);
-      background: rgba(18, 18, 17, 0.78);
-      border: 1px solid var(--border-line);
-      padding: 3px 7px;
-      text-transform: uppercase;
-    }
-
-    /* ドットインジケーター */
     .dots {
       display: flex;
       justify-content: center;
@@ -186,11 +115,14 @@
     }
 
     .dot {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--ivory-dim);
-      transition: all 0.2s;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
     }
 
     .dot.active {
@@ -213,8 +145,8 @@
       padding: 0;
       overflow: hidden;
       cursor: pointer;
-      opacity: 0.58;
-      transition: all 0.2s;
+      opacity: 0.62;
+      transition: opacity 0.2s, border-color 0.2s;
     }
 
     .thumb-btn.active {
@@ -226,56 +158,56 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-    }
-
-    .thumb-btn.mono img {
-      filter: grayscale(100%) contrast(1.08);
     }
 
     /* 商品情報エリア */
     .product-info {
-      padding: 12px 14px 18px;
+      padding: 12px 14px 20px;
+      border-top: 1px solid var(--border-line);
     }
 
     .archive-label {
       font-size: 10px;
       letter-spacing: 0.16em;
-      color: var(--ivory-muted);
+      color: var(--accent);
       text-transform: uppercase;
       margin-bottom: 4px;
     }
 
     .product-title {
       font-family: var(--font-serif);
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: 0.02em;
-      color: var(--ivory);
-      margin-bottom: 8px;
+      line-height: 1.2;
+      margin: 0 0 8px;
     }
 
-    .product-price {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 600;
-      color: var(--ivory);
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
-    .product-desc {
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: #c8c1b5;
-      margin-bottom: 18px;
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .tax-note {
+      font-size: 12px;
+      color: var(--ivory-muted);
+    }
+
+    .description {
+      font-size: 13px;
+      color: var(--ivory-muted);
+      margin: 0 0 16px;
     }
 
     /* サイズ選択 */
-    .size-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .size-label {
       font-size: 11px;
       letter-spacing: 0.12em;
       color: var(--ivory-muted);
@@ -284,576 +216,297 @@
 
     .size-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .size-btn {
-      height: 38px;
-      background: transparent;
-      border: 1px solid var(--border-strong);
+      padding: 10px 0;
+      background: var(--bg-card);
       color: var(--ivory);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .size-btn.selected {
-      background: var(--ivory);
-      color: var(--bg-base);
-      font-weight: 600;
-      border-color: var(--ivory);
-    }
-
-    /* カートボタン */
-    .add-cart-btn {
-      width: 100%;
-      height: 46px;
-      background: var(--ivory);
-      color: var(--bg-base);
-      border: 1px solid var(--ivory);
-      font-family: var(--font-display);
+      border: 1px solid var(--border-line);
       font-size: 13px;
+      cursor: pointer;
+    }
+
+    .size-btn.active {
+      background: var(--ivory);
+      color: var(--bg-main);
+      border-color: var(--ivory);
       font-weight: 700;
-      letter-spacing: 0.18em;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      margin-bottom: 18px;
     }
 
-    .add-cart-btn:active {
-      opacity: 0.82;
-    }
-
-    /* アコーディオン */
-    .accordion {
-      border-top: 1px solid var(--border-line);
-    }
-
-    .acc-item {
-      border-bottom: 1px solid var(--border-line);
-    }
-
-    .acc-trigger {
+    .cta-btn {
       width: 100%;
-      background: none;
+      padding: 14px 16px;
+      background: var(--ivory);
+      color: var(--bg-main);
       border: none;
-      color: var(--ivory);
-      padding: 13px 2px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.14em;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       cursor: pointer;
-      text-align: left;
     }
 
-    .acc-content {
-      display: none;
-      padding: 0 2px 14px;
+    .status-msg {
+      margin-top: 10px;
       font-size: 12px;
-      color: var(--ivory-muted);
-      line-height: 1.65;
-    }
-
-    .acc-item.open .acc-content {
-      display: block;
-    }
-
-    /* アンティーク区切り線 */
-    .divider-ornament {
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--accent);
+      min-height: 18px;
+      text-align: center;
     }
 
     /* ルックブック */
-    .lookbook-section {
-      padding: 8px 14px 20px;
+    .lookbook {
+      padding: 18px 14px 28px;
+      border-top: 1px solid var(--border-line);
     }
 
-    .lookbook-title {
+    .section-heading {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 16px;
       letter-spacing: 0.14em;
-      color: var(--ivory);
-      margin-bottom: 12px;
+      margin: 0 0 12px;
       text-transform: uppercase;
     }
 
-    .lookbook-grid {
+    .look-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
     .look-card {
-      border: 1px solid var(--border-line);
       background: var(--bg-card);
+      border: 1px solid var(--border-line);
       overflow: hidden;
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
     .look-card img {
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
-      display: block;
-      filter: grayscale(100%) contrast(1.06);
     }
 
     .look-caption {
-      padding: 6px 8px;
-      font-size: 10px;
-      letter-spacing: 0.12em;
+      padding: 8px 10px;
+      font-size: 11px;
       color: var(--ivory-muted);
-      border-top: 1px solid var(--border-line);
     }
 
-    /* フッター */
-    .site-footer {
-      text-align: center;
-      padding: 18px 14px 8px;
-      border-top: 1px solid var(--border-line);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--ivory-dim);
-    }
-
-    /* ドロワー＆モーダル */
-    .overlay {
+    /* ライトボックス */
+    .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 50;
+      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      background: rgba(0, 0, 0, 0.92);
     }
 
-    .overlay.open {
+    .lightbox.open {
       display: flex;
     }
 
-    .drawer-box {
-      width: 100%;
-      max-width: 390px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      padding: 20px;
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      border: 1px solid var(--border-line);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      background: var(--bg-elevated);
       color: var(--ivory);
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-line);
-      margin-bottom: 14px;
-      font-family: var(--font-display);
+      border: 1px solid var(--border-line);
+      padding: 8px 12px;
       font-size: 13px;
-      letter-spacing: 0.14em;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      color: var(--ivory);
-      font-size: 20px;
       cursor: pointer;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--ivory);
-      color: var(--bg-base);
-      padding: 10px 18px;
+    footer {
+      padding: 16px 14px 28px;
+      border-top: 1px solid var(--border-line);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      z-index: 80;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .lightbox-img {
-      max-width: 100%;
-      max-height: 82vh;
-      border: 1px solid var(--border-strong);
+      color: var(--ivory-dim);
+      text-align: center;
     }
   </style>
 </head>
 <body>
-
-<div class="mobile-shell">
-  <div class="antique-frame">
-
-    <!-- ヘッダー -->
-    <header class="site-header">
-      <button class="icon-btn" id="menuBtn" aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <line x1="3" y1="7" x2="21" y2="7"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="17" x2="21" y2="17"></line>
-        </svg>
-      </button>
-
-      <div class="brand-center">
-        <!-- 左アンティーク装飾 -->
-        <svg class="ornament-wing" viewBox="0 0 80 20" fill="none">
-          <line x1="0" y1="10" x2="54" y2="10" stroke="#e6dfd3" stroke-opacity="0.45" stroke-width="0.8"/>
-          <polygon points="58,10 61,7 64,10 61,13" fill="#e6dfd3" fill-opacity="0.65"/>
-          <path d="M66 10 C70 4, 76 4, 78 10 C76 16, 70 16, 66 10 Z" stroke="#e6dfd3" stroke-opacity="0.55" stroke-width="0.8"/>
-        </svg>
-
-        <!-- MERIKEN ロゴ画像 -->
-        <div class="logo-wrap">
-          <img src="logo.jpg" alt="MERIKEN Logo">
-        </div>
-
-        <!-- 右アンティーク装飾 -->
-        <svg class="ornament-wing" viewBox="0 0 80 20" fill="none">
-          <path d="M14 10 C10 4, 4 4, 2 10 C4 16, 10 16, 14 10 Z" stroke="#e6dfd3" stroke-opacity="0.55" stroke-width="0.8"/>
-          <polygon points="22,10 19,7 16,10 19,13" fill="#e6dfd3" fill-opacity="0.65"/>
-          <line x1="26" y1="10" x2="80" y2="10" stroke="#e6dfd3" stroke-opacity="0.45" stroke-width="0.8"/>
-        </svg>
-      </div>
-
-      <button class="icon-btn" id="cartBtn" aria-label="Cart">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M6 7h12l1 13H5L6 7z"></path>
-          <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
-        </svg>
-        <span class="cart-badge" id="cartCount">0</span>
-      </button>
+  <div class="container">
+    <header>
+      <a class="logo-wrap" href="#top">
+        <img src="logo.jpg" alt="MERIKEN Logo" onerror="this.style.display='none'" />
+        <span class="brand-tag">MERIKEN</span>
+      </a>
+      <span class="header-note">ARCHIVE DEMO</span>
     </header>
 
-    <!-- メインギャラリー -->
-    <section class="gallery-section">
-      <div class="main-image-box" id="mainImageBox">
-        <span class="demo-tag">ARCHIVE PROTOTYPE</span>
-        <img id="mainImage" src="sweat.jpg" alt="SPIDER & CLOVER HEAVYWEIGHT SWEATSHIRT">
-      </div>
+    <main id="top">
+      <section class="gallery-section">
+        <div class="main-stage">
+          <img id="mainImage" src="sweat.jpg" alt="MERIKEN Vintage Sweatshirt" />
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="thumb-row" id="thumbs"></div>
+      </section>
 
-      <div class="dots" id="dotsContainer">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
+      <section class="product-info">
+        <div class="archive-label">1970s–1980s American Casual Homage</div>
+        <h1 class="product-title">Spiderweb &amp; Horseshoe Sweatshirt</h1>
+        <div class="price-row">
+          <span class="price">¥24,800</span>
+          <span class="tax-note">税込 / Demo Preview</span>
+        </div>
+        <p class="description">
+          ピグメント加工のチャコールボディに、スパイダーウェブ・ホースシュー・クローバーを配したロングスリーブスウェット。
+        </p>
 
-      <div class="thumb-row" id="thumbRow">
-        <button class="thumb-btn active" data-src="sweat.jpg" data-mono="false">
-          <img src="sweat.jpg" alt="Product">
-        </button>
-        <button class="thumb-btn mono" data-src="look1.jpg" data-mono="true">
-          <img src="look1.jpg" alt="Look 1">
-        </button>
-        <button class="thumb-btn mono" data-src="look2.jpg" data-mono="true">
-          <img src="look2.jpg" alt="Look 2">
-        </button>
-        <button class="thumb-btn mono" data-src="look3.jpg" data-mono="true">
-          <img src="look3.jpg" alt="Look 3">
-        </button>
-        <button class="thumb-btn mono" data-src="look4.jpg" data-mono="true">
-          <img src="look4.jpg" alt="Look 4">
-        </button>
-      </div>
-    </section>
+        <div class="size-label">SIZE</div>
+        <div class="size-grid" id="sizeGrid">
+          <button type="button" class="size-btn" data-size="S">S</button>
+          <button type="button" class="size-btn active" data-size="M">M</button>
+          <button type="button" class="size-btn" data-size="L">L</button>
+          <button type="button" class="size-btn" data-size="XL">XL</button>
+        </div>
 
-    <!-- 商品詳細 -->
-    <section class="product-info">
-      <div class="archive-label">MERIKEN HEAVYWEIGHT ARCHIVE — NO. 04</div>
-      <h1 class="product-title">SPIDER &amp; CLOVER<br>HEAVYWEIGHT SWEATSHIRT</h1>
-      <div class="product-price">$118.00</div>
+        <button type="button" class="cta-btn" id="addToCartBtn">ADD TO BAG (DEMO)</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </section>
 
-      <p class="product-desc">
-        14oz washed cotton fleece inspired by 1970s American motorcycle road heritage. Features custom faded spiderweb chest graphics, a faint antique chain detail with crawling spider, and lucky horseshoe sleeve motifs. Built for the long ride.
-      </p>
-
-      <div class="size-header">
-        <span>SIZE: <strong id="selectedSizeLabel" style="color:var(--ivory);">L</strong></span>
-        <span>HEAVYWEIGHT RELAXED FIT</span>
-      </div>
-
-      <div class="size-grid" id="sizeGrid">
-        <button class="size-btn" data-size="S">S</button>
-        <button class="size-btn" data-size="M">M</button>
-        <button class="size-btn selected" data-size="L">L</button>
-        <button class="size-btn" data-size="XL">XL</button>
-        <button class="size-btn" data-size="XXL">XXL</button>
-      </div>
-
-      <button class="add-cart-btn" id="addToCartBtn">ADD TO CART</button>
-
-      <!-- アコーディオン -->
-      <div class="accordion">
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span>+ DETAILS &amp; SPECS</span>
-            <span>&#9662;</span>
-          </button>
-          <div class="acc-content">
-            ・100% Heavyweight 14oz Cotton Fleece<br>
-            ・Pigment &amp; Acid Vintage Charcoal Wash<br>
-            ・Distressed Discharge Screen Print (Front &amp; Both Sleeves)<br>
-            ・Pre-shrunk, double-needle stitched collar &amp; cuffs
+      <section class="lookbook">
+        <h2 class="section-heading">Lookbook</h2>
+        <div class="look-grid">
+          <div class="look-card" data-src="look1.jpg">
+            <img src="look1.jpg" alt="Look 01" />
+            <div class="look-caption">LOOK 01 — Downtown Street</div>
+          </div>
+          <div class="look-card" data-src="look2.jpg">
+            <img src="look2.jpg" alt="Look 02" />
+            <div class="look-caption">LOOK 02 — Camera &amp; Chino</div>
+          </div>
+          <div class="look-card" data-src="look3.jpg">
+            <img src="look3.jpg" alt="Look 03" />
+            <div class="look-caption">LOOK 03 — Denim Walk</div>
+          </div>
+          <div class="look-card" data-src="look4.jpg">
+            <img src="look4.jpg" alt="Look 04" />
+            <div class="look-caption">LOOK 04 — Sepia Ridge</div>
           </div>
         </div>
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span>+ SIZE CHART</span>
-            <span>&#9662;</span>
-          </button>
-          <div class="acc-content">
-            S : 着丈 66cm / 身幅 55cm / 袖丈 59cm<br>
-            M : 着丈 69cm / 身幅 58cm / 袖丈 60cm<br>
-            L : 着丈 72cm / 身幅 61cm / 袖丈 61cm<br>
-            XL: 着丈 75cm / 身幅 64cm / 袖丈 62cm
-          </div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-trigger">
-            <span>+ SHIPPING &amp; RETURNS</span>
-            <span>&#9662;</span>
-          </button>
-          <div class="acc-content">
-            ※本ページはMERIKENブランドデザイン確認用のダミーECプレビューです。実際の決済・発送は行われません。
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- アンティーク装飾ライン -->
-    <div class="divider-ornament">
-      <svg width="100%" height="20" viewBox="0 0 360 20" fill="none">
-        <line x1="0" y1="10" x2="145" y2="10" stroke="#e6dfd3" stroke-opacity="0.28" stroke-width="0.8"/>
-        <path d="M155 10 C165 2, 175 18, 180 10 C185 2, 195 18, 205 10" stroke="#e6dfd3" stroke-opacity="0.65" stroke-width="1"/>
-        <circle cx="180" cy="10" r="2" fill="#e6dfd3" fill-opacity="0.75"/>
-        <line x1="215" y1="10" x2="360" y2="10" stroke="#e6dfd3" stroke-opacity="0.28" stroke-width="0.8"/>
-      </svg>
-    </div>
-
-    <!-- ルックブック（着用サンプル一覧） -->
-    <section class="lookbook-section">
-      <h2 class="lookbook-title">LOOKBOOK — VOLUME IV</h2>
-      <div class="lookbook-grid">
-        <div class="look-card" data-full="look1.jpg">
-          <img src="look1.jpg" alt="01. THE ROAD">
-          <div class="look-caption">01. THE ROAD</div>
-        </div>
-        <div class="look-card" data-full="look2.jpg">
-          <img src="look2.jpg" alt="02. REST STOP">
-          <div class="look-caption">02. REST STOP</div>
-        </div>
-        <div class="look-card" data-full="look3.jpg" style="margin-top:4px;">
-          <img src="look3.jpg" alt="03. CITY WALK">
-          <div class="look-caption">03. CITY WALK</div>
-        </div>
-        <div class="look-card" data-full="look4.jpg" style="margin-top:4px;">
-          <img src="look4.jpg" alt="04. DOWNTOWN">
-          <div class="look-caption">04. DOWNTOWN</div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      &copy; 2026 MERIKEN HEAVYWEIGHT CLOTHING CO. — CONCEPT STORE PREVIEW
+    <footer>
+      MERIKEN Demo Page — Uploaded images render in original color.
     </footer>
   </div>
-</div>
 
-<!-- メニュードロワー -->
-<div class="overlay" id="menuModal">
-  <div class="drawer-box">
-    <div class="drawer-head">
-      <span>MERIKEN ARCHIVE</span>
-      <button class="close-btn" data-close="menuModal">&times;</button>
-    </div>
-    <p style="font-size:12px; color:var(--ivory-muted); line-height:1.8;">
-      ・SHOP ALL<br>
-      ・LOOKBOOK — VOLUME IV<br>
-      ・ARCHIVE NO. 01 – 04<br>
-      ・ABOUT MERIKEN<br><br>
-      <span style="font-size:11px; color:var(--ivory-dim);">※デザイン確認用のダミーストア画面です。</span>
-    </p>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose">CLOSE</button>
+    <img id="lightboxImg" src="" alt="Preview" />
   </div>
-</div>
 
-<!-- カートモーダル -->
-<div class="overlay" id="cartModal">
-  <div class="drawer-box">
-    <div class="drawer-head">
-      <span>YOUR CART (DUMMY)</span>
-      <button class="close-btn" data-close="cartModal">&times;</button>
-    </div>
-    <div id="cartBody" style="font-size:12.5px; color:var(--ivory-muted); margin-bottom:16px;">
-      カートは空です。
-    </div>
-    <button class="add-cart-btn" id="checkoutDemoBtn" style="margin-bottom:0; height:40px; font-size:11px;">
-      PROCEED TO DEMO CHECKOUT
-    </button>
-  </div>
-</div>
+  <script>
+    const slides = [
+      { src: "sweat.jpg", label: "Product" },
+      { src: "look1.jpg", label: "Look 01" },
+      { src: "look2.jpg", label: "Look 02" },
+      { src: "look3.jpg", label: "Look 03" },
+      { src: "look4.jpg", label: "Look 04" }
+    ];
 
-<!-- 画像拡大ライトボックス -->
-<div class="overlay" id="lightboxModal">
-  <div style="text-align:right; max-width:92vw;">
-    <button class="close-btn" data-close="lightboxModal" style="margin-bottom:6px; font-size:26px;">&times;</button><br>
-    <img id="lightboxImg" class="lightbox-img" src="" alt="Preview">
-  </div>
-</div>
+    let currentIndex = 0;
+    let selectedSize = "M";
 
-<div class="toast" id="toast">ADDED TO CART</div>
+    const mainImage = document.getElementById("mainImage");
+    const thumbs = document.getElementById("thumbs");
+    const dots = document.getElementById("dots");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const statusMsg = document.getElementById("statusMsg");
 
-<script>
-  const mainImage = document.getElementById('mainImage');
-  const thumbBtns = document.querySelectorAll('.thumb-btn');
-  const dots = document.querySelectorAll('.dot');
-  let currentIndex = 0;
+    function renderGallery() {
+      thumbs.innerHTML = "";
+      dots.innerHTML = "";
 
-  function selectGallery(index) {
-    currentIndex = index;
-    const btn = thumbBtns[index];
-    thumbBtns.forEach(b => b.classList.remove('active'));
-    dots.forEach(d => d.classList.remove('active'));
-    btn.classList.add('active');
-    if (dots[index]) dots[index].classList.add('active');
+      slides.forEach((slide, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb-btn" + (idx === currentIndex ? " active" : "");
+        btn.innerHTML = `<img src="${slide.src}" alt="${slide.label}" />`;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          updateGallery();
+        });
+        thumbs.appendChild(btn);
 
-    mainImage.style.opacity = '0.35';
-    setTimeout(() => {
-      mainImage.src = btn.dataset.src;
-      mainImage.style.filter = btn.dataset.mono === 'true' ? 'grayscale(100%) contrast(1.06)' : 'none';
-      mainImage.style.opacity = '1';
-    }, 120);
-  }
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (idx === currentIndex ? " active" : "");
+        dot.setAttribute("aria-label", slide.label);
+        dot.addEventListener("click", () => {
+          currentIndex = idx;
+          updateGallery();
+        });
+        dots.appendChild(dot);
+      });
 
-  thumbBtns.forEach((btn, idx) => {
-    btn.addEventListener('click', () => selectGallery(idx));
-  });
-
-  // メイン画像のスワイプ操作
-  let touchStartX = 0;
-  const mainBox = document.getElementById('mainImageBox');
-  mainBox.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
-  mainBox.addEventListener('touchend', e => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 40) {
-      if (diff < 0) {
-        selectGallery((currentIndex + 1) % thumbBtns.length);
-      } else {
-        selectGallery((currentIndex - 1 + thumbBtns.length) % thumbBtns.length);
-      }
+      updateGallery();
     }
-  }, { passive: true });
 
-  // ライトボックス拡大
-  const lightboxModal = document.getElementById('lightboxModal');
-  const lightboxImg = document.getElementById('lightboxImg');
-  mainBox.addEventListener('click', () => {
-    lightboxImg.src = mainImage.src;
-    lightboxImg.style.filter = mainImage.style.filter;
-    lightboxModal.classList.add('open');
-  });
+    function updateGallery() {
+      const slide = slides[currentIndex];
+      mainImage.src = slide.src;
+      mainImage.style.filter = "none";
 
-  document.querySelectorAll('.look-card').forEach(card => {
-    card.addEventListener('click', () => {
-      lightboxImg.src = card.dataset.full;
-      lightboxImg.style.filter = 'grayscale(100%) contrast(1.06)';
-      lightboxModal.classList.add('open');
+      [...thumbs.children].forEach((el, idx) => {
+        el.classList.toggle("active", idx === currentIndex);
+      });
+      [...dots.children].forEach((el, idx) => {
+        el.classList.toggle("active", idx === currentIndex);
+      });
+    }
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxImg.style.filter = "none";
+      lightbox.classList.add("open");
+    }
+
+    mainImage.addEventListener("click", () => openLightbox(mainImage.src));
+
+    document.querySelectorAll(".look-card").forEach((card) => {
+      card.addEventListener("click", () => openLightbox(card.dataset.src));
     });
-  });
 
-  // サイズ選択
-  let selectedSize = 'L';
-  const sizeBtns = document.querySelectorAll('.size-btn');
-  const sizeLabel = document.getElementById('selectedSizeLabel');
-  sizeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      sizeBtns.forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedSize = btn.dataset.size;
-      sizeLabel.textContent = selectedSize;
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
     });
-  });
 
-  // ダミーカート処理
-  let cartQty = 0;
-  const cartCount = document.getElementById('cartCount');
-  const cartBody = document.getElementById('cartBody');
-  const toast = document.getElementById('toast');
-
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2000);
-  }
-
-  document.getElementById('addToCartBtn').addEventListener('click', () => {
-    cartQty += 1;
-    cartCount.textContent = cartQty;
-    cartBody.innerHTML = `
-      <div style="display:flex; gap:10px; align-items:center;">
-        <img src="sweat.jpg" style="width:52px; height:64px; object-fit:cover; border:1px solid var(--border-line);">
-        <div>
-          <div style="color:var(--ivory); font-weight:600;">SPIDER &amp; CLOVER SWEATSHIRT</div>
-          <div>SIZE: ${selectedSize} / QTY: ${cartQty}</div>
-          <div style="color:var(--ivory); margin-top:2px;">TOTAL: $${(118 * cartQty).toFixed(2)}</div>
-        </div>
-      </div>
-    `;
-    showToast(`ADDED SIZE ${selectedSize} TO CART`);
-  });
-
-  document.getElementById('checkoutDemoBtn').addEventListener('click', () => {
-    showToast('THIS IS A DEMO PREVIEW ONLY');
-  });
-
-  // アコーディオン
-  document.querySelectorAll('.acc-trigger').forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      trigger.parentElement.classList.toggle('open');
+    document.querySelectorAll(".size-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSize = btn.dataset.size;
+        document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
     });
-  });
 
-  // モーダル開閉
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.getElementById('menuModal').classList.add('open');
-  });
-  document.getElementById('cartBtn').addEventListener('click', () => {
-    document.getElementById('cartModal').classList.add('open');
-  });
-  document.querySelectorAll('[data-close]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.getElementById(btn.dataset.close).classList.remove('open');
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      statusMsg.textContent = `SIZE ${selectedSize} をデモカートに追加しました。`;
     });
-  });
-  document.querySelectorAll('.overlay').forEach(ov => {
-    ov.addEventListener('click', e => {
-      if (e.target === ov) ov.classList.remove('open');
-    });
-  });
-</script>
+
+    renderGallery();
+  </script>
 </body>
 </html>
